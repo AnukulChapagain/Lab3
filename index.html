@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ROLL:SEC081BCT008</title>
+</head>
+
+<body>
+
+    <h1>Roll Number: SECO81BCT008</h1>
+    <h2> Simple Calculator</h2>
+    <label>Enter First Number:</label>
+    <input type="number" id="num1"><br><br>
+    <label>Enter Second Number:</label>
+    <input type="number" id="num2"><br><br>
+    <button onclick="calculate('+')">Add</button>
+    <button onclick="calculate('-')">Subtract</button>
+    <button onclick="calculate('*')">Multiply</button>
+    <button onclick="calculate('/')">Divide</button>
+    <h3 id="result"></h3>
+
+    <script>
+                function calculate(operator) {
+
+            let n1 = document.getElementById("num1").value;
+            let n2 = document.getElementById("num2").value;
+
+            if (n1 === "" || n2 === "") {
+                document.getElementById("result").innerText =
+                    "Please enter both numbers.";
+                return;
+            }
+
+            let a = Number(n1);
+            let b = Number(n2);
+            let answer;
+
+            if (operator === "+") {
+                answer = a + b;
+            }
+            else if (operator === "-") {
+                answer = a - b;
+            }
+            else if (operator === "*") {
+                answer = a * b;
+            }
+            else if (operator === "/") {
+
+                if (b === 0) {
+                    answer = "Cannot divide by zero";
+                }
+                else {
+                    answer = a / b;
+                }
+
+            }
+
+            document.getElementById("result").innerText =
+                "Result: " + answer;
+        }
+    </script>
+</body>
+
+    
+<body>
+    <hr>
+    <h2> DOM Manipulation</h2>
+    <p id="myText">MY NAME WAA OUWUBOYABOYA</p>
+    <input type="text" id="newText" placeholder="Enter new text">
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="changeColor()">Change Color</button>
+    <hr>
+
+    <script>
+         function changeText() {
+            let newText = document.getElementById("newText").value;
+            document.getElementById("myText").innerText = newText;
+
+        }
+        function changeColor() {
+            let paragraph = document.getElementById("myText");
+            if (paragraph.style.color === "red") {
+                paragraph.style.color = "black";
+            }
+            else {
+                paragraph.style.color = "red";
+            }
+
+        }
+    </script>
+</body>
+
+<body>
+    <h2>Registration Form with Validation</h2>
+    <form id="registrationForm">Full Name:
+        <input type="text" id="name"><span id="nameError"></span><br><br>
+        Email:
+        <input type="text" id="email"><span id="emailError"></span><br><br>
+        Password:
+        <input type="password" id="password"><span id="passwordError"></span> <br><br>
+        Confirm Password:
+        <input type="password" id="confirmPassword"><span id="confirmError"></span><br><br>
+        Age:
+        <input type="number" id="age"><span id="ageError"></span><br><br>
+        <input type="checkbox" id="terms">I agree to the terms and conditions.<span id="termsError"></span><br><br>
+
+        <button type="submit">Register</button>
+    </form>
+    <script>
+
+    </script>
+</body>
+    <hr>
+    <h2>Local Storage & Registered Users</h2>
+    <h3>Registered Users</h3>
+    <p id="message"></p>
+    <div id="userTable"></div>
+    <button onclick="clearUsers()" id="clearButton" hidden>
+        Clear All Users
+    </button>
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit",
+            function(event) {
+                event.preventDefault();
+                let name = document.getElementById("name").value.trim();
+                let email = document.getElementById("email").value.trim();
+                let password = document.getElementById("password").value;
+                let confirmPassword = document.getElementById("confirmPassword").value;
+                let age = document.getElementById("age").value;
+                let terms = document.getElementById("terms").checked;
+                let valid = true;
+                document.querySelectorAll("#registrationForm span").forEach(function(error) {
+                    error.innerText = "";
+                });
+
+                document.getElementById("message").innerText = "";
+                if (name === "") {
+                    document.getElementById("nameError").innerText =
+                        "Name is required";
+                    valid = false;
+                }
+                else if (name.length < 3) {
+                    document.getElementById("nameError").innerText =
+                        "Name must have at least 3 characters";
+                    valid = false;
+                }
+                let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email === "") {
+                    document.getElementById("emailError").innerText =
+                        "Email is required";
+                    valid = false;
+                }
+                else if (!emailPattern.test(email)) {
+                    document.getElementById("emailError").innerText =
+                        "Enter a valid email";
+                    valid = false;
+                }
+                if (password === "") {
+                    document.getElementById("passwordError").innerText =
+                        "Password is required";
+                    valid = false;
+                }
+                else if (password.length < 6) {
+                    document.getElementById("passwordError").innerText =
+                        "Password must have at least 6 characters";
+                    valid = false;
+                }
+                if (confirmPassword === "") {
+                    document.getElementById("confirmError").innerText =
+                        "Please confirm your password";
+                    valid = false;
+                }
+                else if (password !== confirmPassword) {
+                    document.getElementById("confirmError").innerText =
+                        "Passwords do not match";
+                    valid = false;
+                }
+                if (age === "") {
+                    document.getElementById("ageError").innerText =
+                        "Age is required";
+                    valid = false;
+                }
+                else if (Number(age) < 18) {
+                    document.getElementById("ageError").innerText =
+                        "Age must be 18 or above";
+                    valid = false;
+                }
+                if (!terms) {
+                    document.getElementById("termsError").innerText =
+                        "Please accept the terms and conditions";
+                    valid = false;
+                }
+                if (!valid) {
+                    return;
+                }
+                let users = JSON.parse(localStorage.getItem("users")) || [];
+                let alreadyRegistered = users.some(function(user) {
+                    return user.email.toLowerCase() === email.toLowerCase();
+                });
+
+                if (alreadyRegistered) {
+
+                    document.getElementById("message").innerText =
+                        "This email is already registered!";
+
+                    document.getElementById("clearButton").hidden = false;
+
+                    return;
+                }
+                let newUser = {
+                    name: name,
+                    email: email,
+                    age: Number(age)
+                };
+                users.push(newUser);
+                localStorage.setItem("users", JSON.stringify(users));
+                alert("Registration successful!");
+                document.getElementById("registrationForm").reset();
+
+                displayUsers();
+
+            }
+        );
+
+
+      
+
+        function displayUsers() {
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            let output = "";
+
+            if (users.length === 0) {
+
+                output = "<p>No registered users found.</p>";
+
+            }
+            else {
+
+                output = `
+                    <table border="1">
+                        <tr>
+                            <th>S.N.</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                        </tr>
+                `;
+
+                users.forEach(function(user, index) {
+
+                    output += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${escapeHTML(user.name)}</td>
+                            <td>${escapeHTML(user.email)}</td>
+                            <td>${user.age}</td>
+                        </tr>
+                    `;
+
+                });
+
+                output += "</table>";
+
+            }
+
+            document.getElementById("userTable").innerHTML = output;
+
+            document.getElementById("clearButton").hidden =
+                users.length === 0;
+
+        }
+
+        function escapeHTML(text) {
+
+            return String(text).replace(/[&<>"']/g, function(character) {
+
+                let symbols = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return symbols[character];
+
+            });
+
+        }
+
+        function clearUsers() {
+
+            let answer = confirm("Do you want to delete all users?");
+
+            if (answer) {
+
+                localStorage.removeItem("users");
+
+                document.getElementById("message").innerText = "";
+
+                displayUsers();
+
+                alert("All users deleted successfully!");
+
+            }
+
+        }
+
+        window.onload = function() {
+
+            displayUsers();
+
+        };
+
+    </script>
+
+</body>
+</html>
